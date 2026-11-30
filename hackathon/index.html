@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>三島AIハッカソン｜あひるのAIカフェ</title>
+<meta name="description" content="三島で、初めてのAIアプリづくりを楽しむ・深める2日間。2026年12月26日（土）・27日（日）。13歳以上ならどなたでも。参加費2,000円、定員20名。">
+
+<!-- OGP（LINE・SNSで共有したときのサムネイル） -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="三島AIハッカソン｜三島で、初めてのAIアプリづくりを楽しむ・深める2日間">
+<meta property="og:description" content="2026年12月26日（土）・27日（日）／13歳以上ならどなたでも／参加費2,000円・定員20名">
+<meta property="og:image" content="https://ahiru-ai-cafe.github.io/hackathon/images/ogp.jpg">
+<meta property="og:url" content="https://ahiru-ai-cafe.github.io/hackathon/">
+<meta name="twitter:card" content="summary_large_image">
+
+<style>
+  /* 配色はポスターに合わせる：クリーム地、茶、Day1の青、Day2の赤、AIの黄 */
+  :root{
+    --bg:#fff4e6; --card:#fff; --brown:#6b4a32; --text:#3a2a1e; --muted:#6f5c4c;
+    --blue:#1f4fd8; --red:#d6213a; --yellow:#f5c400; --line:#e7d3bd;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;
+    line-height:1.85;font-size:17px;-webkit-text-size-adjust:100%}
+  img{max-width:100%;height:auto;display:block}
+  a{color:var(--blue)}
+  .wrap{max-width:720px;margin:0 auto;padding:0 16px}
+  section{padding:40px 0}
+  h2{font-size:1.45rem;line-height:1.4;margin:0 0 18px;padding-left:12px;border-left:6px solid var(--yellow)}
+  h3{font-size:1.1rem;margin:22px 0 6px}
+  p{margin:0 0 1em}
+  .lead{font-size:1.15rem;font-weight:700}
+  .small{font-size:.9rem;color:var(--muted)}
+
+  /* 最初の画面 */
+  .hero{padding-top:16px}
+  .hero img{width:100%;border-radius:18px;border:1px solid var(--line)}
+  .cta-bar{padding:20px 16px 8px;text-align:center}
+  .btn{display:inline-block;background:var(--red);color:#fff!important;text-decoration:none;
+    font-weight:700;font-size:1.15rem;padding:16px 36px;border-radius:999px;
+    box-shadow:0 4px 0 #a01729}
+  .btn:active{transform:translateY(2px);box-shadow:0 2px 0 #a01729}
+  .btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+  .cta-note{font-size:.9rem;color:var(--muted);margin-top:10px}
+
+  /* 2日間 */
+  .days{display:grid;gap:14px}
+  @media(min-width:640px){.days{grid-template-columns:1fr 1fr}}
+  .day{background:var(--card);border:3px solid var(--blue);border-radius:18px;padding:16px 18px}
+  .day.d2{border-color:var(--red)}
+  .tag{display:inline-block;color:#fff;background:var(--blue);font-weight:700;border-radius:999px;padding:0 14px;font-size:.95rem}
+  .d2 .tag{background:var(--red)}
+  .date{font-size:1.4rem;font-weight:800;color:var(--blue);margin:4px 0 0}
+  .d2 .date{color:var(--red)}
+  .day .catch{font-weight:700;margin:8px 0 4px}
+  .day p.small{margin:0 0 .4em}
+
+  /* 写真 */
+  .photo{border-radius:18px;overflow:hidden;border:1px solid var(--line);margin:8px 0 0}
+  .photo img{width:100%}
+
+  /* おすすめ */
+  ul.check{list-style:none;padding:0;margin:0}
+  ul.check li{padding-left:1.6em;position:relative;margin-bottom:.6em}
+  ul.check li::before{content:"✔";position:absolute;left:0;color:var(--blue);font-weight:700}
+
+  /* 開催概要 */
+  .card{background:var(--card);border:2px solid var(--brown);border-radius:18px;padding:6px 18px}
+  dl.info{margin:0}
+  dl.info .row{padding:12px 0;border-bottom:2px dotted var(--line)}
+  dl.info .row:last-child{border-bottom:0}
+  dl.info dt{display:inline-block;background:var(--brown);color:#fff;font-weight:700;font-size:.9rem;border-radius:999px;padding:0 14px;margin-bottom:4px}
+  dl.info dd{margin:0;font-weight:700}
+  dl.info dd .note{display:block;font-weight:400;font-size:.9rem;color:var(--muted)}
+
+  /* よくある質問 */
+  details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:10px}
+  summary{font-weight:700;cursor:pointer}
+  details p{margin:10px 0 0}
+
+  footer{background:var(--brown);color:#fff;text-align:center;padding:28px 16px;font-size:.9rem}
+
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:active{transform:none}}
+</style>
+</head>
+<body>
+
+<!-- 1. 最初の画面 -->
+<header class="hero wrap">
+  <img src="images/wide02.jpg" alt="三島AIハッカソン　三島で、初めてのAIアプリづくりを楽しむ・深める2日間。Day1：2026年12月26日（土）風土2階。Day2：2026年12月27日（日）CoDoUみしま。高校生からシニアまで、いろんな世代の人が笑顔でパソコンを囲んでいる。">
+  <div class="cta-bar">
+ <p class="small"><b>ハッカソンとは？</b> みんなで集まって、その場で形にして試す、ものづくりを楽しむ集まりのこと。</p>
+    <a class="btn" href="https://forms.gle/wvCiZxt8FqrBE7cP6" target="_blank" rel="noopener">参加を申し込む</a>
+    <p class="cta-note">Googleフォームが開きます（入力は5分ほど）｜定員20名、定員になり次第終了</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- 2. 呼びかけ -->
+<section>
+  <p class="lead">生成AIは、「聞く」だけじゃもったいない。</p>
+  <p>ChatGPTを使ってアプリを作る体験を通して、「AIって、こんなことまでできるんだ」の幅を広げる、ものづくりの2日間です。</p>
+  <p>必要なのは、「こんなのあったらいいな」という小さな想像と、「やってみたいな」という好奇心だけ。</p>
+  <p><b>一回やってみようの会です。</b><br>やってみたら、簡単かも！ これなら自分で出来るかも！ そんな気持ちを、2日間で持ち帰ってください。</p>
+ 
+</section>
+
+<!-- 3. 2日間 -->
+<section id="flow">
+  <h2>2日間のこと</h2>
+  <div class="days">
+    <div class="day">
+      <span class="tag">DAY 1</span>
+      <p class="catch">12/26（土）10:30〜16:30</p>
+      <p class="small">四季酒菜 風土 2階（三島市芝本町）</p>
+      <p class="catch">まずは自分で。<br>AIと一緒に作ってみる日</p>
+      <p class="small">検索や相談ではなく、AIと一緒に、パソコンやスマホの中で動くものを作ってみます。</p>
+    </div>
+    <div class="day d2">
+      <span class="tag">DAY 2</span>
+      <p class="catch">12/27（日）10:00〜16:30</p>
+      <p class="small">CoDoUみしま（三島市本町）</p>
+      <p class="catch">もっとこうしたい！を<br>AIと一緒に深める日</p>
+      <p class="small">Day1で見えてきた「こうしたい」を、もっと形にしていく日です。</p>
+    </div>
+  </div>
+  <p style="margin-top:16px">どちらか1日だけでも参加できます。是非2日間、たっぷり試して、楽しんでください！</p>
+</section>
+
+<!-- 4. こんな人におすすめ -->
+<section>
+  <h2>こんな人におすすめ</h2>
+  <p>やってみたい・気になっている人なら、どなたでも。</p>
+  <ul class="check">
+    <li>ChatGPTなどの生成AIを、触ってみたことがある・これから使ってみたいと思っている</li>
+    <li>AIで何か作ってみたいけど、何から始めればいいか分からない</li>
+    <li>調べ物やアイデアの壁打ちをするだけじゃ、ものたりない</li>
+    <li>自分や誰かの「ちょっと困った」を解決してみたい</li>
+    <li>新しいことを試したり、誰かと一緒に考えたりするのが好き</li>
+  </ul>
+  <p class="small" style="margin-top:10px">初めての方も、AIをよく使っている方も。やってみたい方、どなたでもウェルカム！</p>
+</section>
+
+<!-- 5. 開催概要 -->
+<section id="overview">
+  <h2>開催概要</h2>
+  <div class="card">
+    <dl class="info">
+      <div class="row"><dt>日時</dt><dd>Day1：2026年12月26日（土）10:30〜16:30<br>Day2：2026年12月27日（日）10:00〜16:30</dd></div>
+      <div class="row"><dt>会場</dt><dd>Day1：四季酒菜 風土 2階（三島市芝本町）<br>Day2：CoDoUみしま（三島市本町）</dd></div>
+      <div class="row"><dt>参加費</dt><dd>2,000円<span class="note">主に会場費と、当日みんなでいただくおやつ・飲み物に使います。昼食代は含まれません。お支払いは当日、会場でお願いします。</span></dd></div>
+      <div class="row"><dt>定員</dt><dd>20名<span class="note">定員になり次第、受付を終了します。</span></dd></div>
+      <div class="row"><dt>対象</dt><dd>13歳以上の方なら、どなたでも<span class="note">18歳未満の方は、保護者の同意が必要です。申込フォームで確認します。</span></dd></div>
+      <div class="row"><dt>使うもの</dt><dd>ChatGPT（無料版）またはGemini</dd></div>
+      <div class="row"><dt>主催</dt><dd>あひるのAIカフェ（河嶋のぶえ、コサカジュンキ）</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- 6. 持ち物と準備 -->
+<section>
+  <h2>持ち物と準備</h2>
+  <ul class="check">
+    <li><b>パソコン・タブレット・スマホ</b>のいずれか。PCがなくても参加できます。貸し出しを希望する方は、申込フォームでお知らせください。充電器もあると安心です。</li>
+    <li><b>昼食</b>は含まれません。Day1は、会場の飲食店（風土）でお昼を予約することもできます（テイクアウトの鯖棒寿司を購入して、会場で食べることも可能、実費は当日お支払い）。自分で用意する、近くのお店に行く、でもOKです。</li>
+    <li><b>ChatGPT（無料版）またはGemini</b>が使える状態だと、スムーズです。</li>
+    <li><b>Googleアカウント</b>にログインできるか、確認しておくと安心です。</li>
+    <li>会場にはWi-Fiがあります。ご自身の通信（テザリングなど）も使えると安心です。</li>
+  </ul>
+  <p>うまく準備できなくても大丈夫です。当日の朝に、スタッフがお手伝いします。</p>
+  <p>オンラインの事前学習会（1回）も予定しています。参加できなくても、当日そのまま始められる内容にします。</p>
+</section>
+
+<!-- 7. 安心して参加するために -->
+<section>
+  <h2>安心して参加するために</h2>
+  <ul class="check">
+    <li>分からなくなったら、隣の人にも、スタッフにも、気軽に聞いてください。</li>
+    <li>パソコンやAIに詳しくなくても大丈夫。事前の勉強は必要ありません。</li>
+    <li>13歳以上が対象です。18歳未満の方は、保護者の同意が必要です。</li>
+  </ul>
+</section>
+
+<!-- 8. よくある質問 -->
+<section id="faq">
+  <h2>よくある質問</h2>
+  <details><summary>「ハッカソン」って何ですか？</summary><p>みんなで集まって、その場で形にして試す、ものづくりを楽しむ集まりのことです。「作ってみる」を一緒に楽しむ会です。</p></details>
+  <details><summary>パソコンやAIに詳しくなくても参加できますか？</summary><p>はい。ChatGPTやGeminiを触ったことがある方も、これから使ってみたい方も、どなたでも参加できます。</p></details>
+  <details><summary>1日だけの参加でもいいですか？</summary><p>はい、どちらか1日だけでも参加できます。是非、この機会にじっくり2日間試して楽しんでください。</p></details>
+  <details><summary>パソコンを持っていません。</summary><p>PCがなくても参加できます。貸し出しを希望する方は、申込フォームの「当日持参する機器」でお知らせください。（台数には限りがあります）</p></details>
+  <details><summary>お昼ごはんはどうなりますか？</summary><p>昼食代は参加費に含まれません。Day1は、会場の飲食店（風土）でお昼を予約することも可能です（鯖棒寿司など、実費を当日お支払い）。自分で用意するか、近くのお店に行くのもOKです。</p></details>
+  <details><summary>高校生ですが、参加できますか？</summary><p>13歳以上ならご参加いただけます。中学生も、友達と、親御さんとご一緒も大歓迎。18歳未満の方は、保護者の同意が必要です。申込フォームで確認します。</p></details>
+  <details><summary>支払いはいつ、どうすればいいですか？</summary><p>参加費2,000円は、当日、会場でお支払いください。主に会場費と、当日みんなでいただくおやつ・飲み物に使います。</p></details>
+</section>
+
+<!-- 9. 主催 -->
+<section>
+  <h2>主催</h2>
+  <p><b>あひるのAIカフェ</b><br>河嶋のぶえ、コサカジュンキ</p>
+  <p>ご不明な点は、あひるのAIカフェまでお気軽にお問い合わせください。</p>
+</section>
+
+<!-- 10. 最後にもう一度、申込ボタン -->
+<section style="text-align:center">
+  <p class="lead">できることが増えると、やりたいことも増えていく。</p>
+  <a class="btn" href="https://forms.gle/wvCiZxt8FqrBE7cP6" target="_blank" rel="noopener">参加を申し込む</a>
+  <p class="cta-note">定員20名、定員になり次第終了</p>
+</section>
+
+</main>
+
+<footer>
+  <p>三島AIハッカソン｜主催：あひるのAIカフェ</p>
+</footer>
+
+</body>
+</html>

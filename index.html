@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>あひるのAIカフェ</title>
+<meta name="description" content="三島のあひる図書館で開いている、AIトークカフェ。いろんな生成AIについて、使い方やアイデア、疑問を好きなように話しあう集まりです。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="あひるのAIカフェ">
+<meta property="og:description" content="三島のあひる図書館で開いている、AIトークカフェ。三島AIハッカソン（12/26・27）の参加者も募集中です。">
+<meta property="og:image" content="https://ahiru-ai-cafe.github.io/hackathon/images/ogp.jpg">
+<meta property="og:url" content="https://ahiru-ai-cafe.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  /* 配色はハッカソンのLPと同じ：クリーム地、茶、青、赤、黄 */
+  :root{
+    --bg:#fff4e6; --card:#fff; --brown:#6b4a32; --text:#3a2a1e; --muted:#6f5c4c;
+    --blue:#1f4fd8; --red:#d6213a; --yellow:#f5c400; --line:#e7d3bd;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;
+    line-height:1.85;font-size:17px;-webkit-text-size-adjust:100%}
+  img{max-width:100%;height:auto;display:block}
+  a{color:var(--blue)}
+  a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+  .wrap{max-width:720px;margin:0 auto;padding:0 16px}
+  header{padding:44px 0 4px}
+  h1{font-size:2rem;line-height:1.4;margin:0 0 10px}
+  h1 span{background:linear-gradient(transparent 62%,var(--yellow) 62%)}
+  h2{font-size:1.3rem;line-height:1.4;margin:40px 0 14px;padding-left:12px;border-left:6px solid var(--yellow)}
+  p{margin:0 0 1em}
+  .small{font-size:.9rem;color:var(--muted)}
+
+  .events{display:grid;gap:16px}
+  @media(min-width:640px){.events{grid-template-columns:1fr 1fr}}
+  .event{background:var(--card);border:3px solid var(--blue);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+  .event.hack{border-color:var(--red)}
+  .event img{width:100%;aspect-ratio:1/1;object-fit:cover}
+  .event .body{padding:12px 16px 16px;flex:1}
+  .tag{display:inline-block;color:#fff;background:var(--blue);font-weight:700;font-size:.85rem;border-radius:999px;padding:0 12px}
+  .hack .tag{background:var(--red)}
+  .event .name{font-size:1.15rem;font-weight:800;margin:6px 0 2px}
+  .event .date{font-weight:700;margin:0}
+  .event .place{margin:0;font-size:.9rem;color:var(--muted)}
+  .btn{display:inline-block;margin-top:10px;background:var(--red);color:#fff!important;text-decoration:none;font-weight:700;padding:8px 22px;border-radius:999px;box-shadow:0 3px 0 #a01729}
+
+  .past{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+  .past figure{margin:0}
+  .past img{border-radius:14px;border:1px solid var(--line)}
+  .past figcaption{font-size:.9rem;color:var(--muted);margin-top:4px}
+
+  h3{font-size:1.05rem;margin:22px 0 6px}
+  ul.reports{margin:0;padding-left:1.3em}
+  ul.reports li{margin-bottom:.3em}
+
+  footer{background:var(--brown);color:#fff;text-align:center;padding:24px 16px;font-size:.9rem;margin-top:48px}
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <h1><span>あひるのAIカフェ</span></h1>
+  <p>三島みんなの図書館「あひる図書館」で始まった、AIがテーマのおしゃべりの場です。</p>
+</header>
+
+<main class="wrap">
+
+  <section>
+    <p>AI使っているよ！の方も、これからの方も。<br>聞きたいこと、話したいことをゆるゆると交換する、AIがテーマのおしゃべりの場です。</p>
+  </section>
+
+  <h2>これからの予定</h2>
+  <div class="events">
+    <article class="event">
+      <img src="images/vol07.jpg" alt="あひるのAIカフェ vol.07 のチラシ。本棚に囲まれたテーブルで、料理を囲んで話す大人たち。">
+      <div class="body">
+        <span class="tag">vol.07　参加者募集中</span>
+        <p class="name">あひるのAIカフェ忘年会</p>
+        <p class="date">2026年12月15日（火）19:00〜21:00</p>
+        <p class="place">あひる図書館にて</p>
+        <p class="small" style="margin-top:6px">今回は美味しいごはん付！♡　今年、AIでどんなことした？を緩く振り返るひと時です</p>
+        <a class="btn" href="https://forms.gle/LUYZaF21WzaCTZTDA" target="_blank" rel="noopener">詳細・申込はこちら</a>
+      </div>
+    </article>
+    <article class="event hack">
+      <img src="images/hackathon.jpg" alt="三島AIハッカソンの案内画像。カフェのテーブルで、いろんな世代の人が笑顔でパソコンを囲んでいる。">
+      <div class="body">
+        <span class="tag">参加者募集中</span>
+        <p class="name">三島AIハッカソン</p>
+        <p class="date">2026年12月26日（土）・27日（日）</p>
+        <p class="place">三島で、初めてのAIアプリづくりを楽しむ・深める2日間</p>
+        <a class="btn" href="hackathon/">詳細・申込はこちら</a>
+      </div>
+    </article>
+  </div>
+
+  <h2>これまでの開催</h2>
+  <div class="past">
+    <figure>
+      <img src="images/vol05.jpg" alt="あひるのAIカフェ vol.05 のチラシ" loading="lazy">
+      <figcaption>vol.05　2026年9月18日（金）</figcaption>
+    </figure>
+    <figure>
+      <img src="images/vol06.jpg" alt="あひるのAIカフェ vol.06 のチラシ" loading="lazy">
+      <figcaption>vol.06　2026年10月28日（水）</figcaption>
+    </figure>
+  </div>
+  <h3>開催報告（Instagram）</h3>
+  <ul class="reports">
+    <li><a href="https://www.instagram.com/p/DWwVlWRkr_o/" target="_blank" rel="noopener">前身の「Claude Codeってなんなの会？」の開催報告</a></li>
+    <li><a href="https://www.instagram.com/p/DZ5GQNeS4Mh/" target="_blank" rel="noopener">vol.01〜03の開催報告（前身の会を含む）</a></li>
+    <li><a href="https://www.instagram.com/p/DfI4mGpEt9Y/" target="_blank" rel="noopener">vol.05、vol.06の開催報告</a></li>
+  </ul>
+
+  <h2>主催</h2>
+  <p>あひるのAIカフェ（河嶋のぶえ、コサカジュンキ）</p>
+
+</main>
+
+<footer>
+  <p>あひるのAIカフェ</p>
+</footer>
+
+</body>
+</html>
