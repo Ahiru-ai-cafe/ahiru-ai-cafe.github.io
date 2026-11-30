@@ -49,9 +49,9 @@
   /* 2日間 */
   .days{display:grid;gap:14px}
   @media(min-width:640px){.days{grid-template-columns:1fr 1fr}}
-  .day{background:var(--card);border:3px solid var(--blue);border-radius:18px;padding:16px 18px}
-  .day.d2{border-color:var(--red)}
-  .tag{display:inline-block;color:#fff;background:var(--blue);font-weight:700;border-radius:999px;padding:0 14px;font-size:.95rem}
+  .day{background:#edf2ff;border:3px solid var(--blue);border-radius:18px;padding:16px 18px}
+  .day.d2{border-color:var(--red);background:#ffeef0}
+  .tag{display:inline-block;color:#fff;background:var(--blue);font-weight:700;border-radius:4px;padding:2px 12px;font-size:.95rem;letter-spacing:.06em}
   .d2 .tag{background:var(--red)}
   .date{font-size:1.4rem;font-weight:800;color:var(--blue);margin:4px 0 0}
   .d2 .date{color:var(--red)}
@@ -72,7 +72,7 @@
   dl.info{margin:0}
   dl.info .row{padding:12px 0;border-bottom:2px dotted var(--line)}
   dl.info .row:last-child{border-bottom:0}
-  dl.info dt{display:inline-block;background:var(--brown);color:#fff;font-weight:700;font-size:.9rem;border-radius:999px;padding:0 14px;margin-bottom:4px}
+  dl.info dt{display:inline-block;background:var(--brown);color:#fff;font-weight:700;font-size:.9rem;border-radius:4px;padding:2px 12px;margin-bottom:4px;letter-spacing:.06em}
   dl.info dd{margin:0;font-weight:700}
   dl.info dd .note{display:block;font-weight:400;font-size:.9rem;color:var(--muted)}
 
@@ -103,7 +103,7 @@
 <!-- 2. 呼びかけ -->
 <section>
   <p class="lead">生成AIは、「聞く」だけじゃもったいない。</p>
-  <p>ChatGPTを使ってアプリを作る体験を通して、「AIって、こんなことまでできるんだ」の幅を広げる、ものづくりの2日間です。</p>
+  <p>ChatGPTなどの生成AIを使ってアプリを作る体験を通して、「AIって、こんなことまでできるんだ」の幅を広げる、ものづくりの2日間です。</p>
   <p>必要なのは、「こんなのあったらいいな」という小さな想像と、「やってみたいな」という好奇心だけ。</p>
   <p><b>やってみたら、簡単かも！ これなら自分で出来るかも！ 「できることが増えると、やりたいことも増えていく。」そんな気持ちを、2日間で持ち帰ってください。</b></p>
  
@@ -155,7 +155,7 @@
       <div class="row"><dt>参加費</dt><dd>2,000円<span class="note">主に会場費と、当日みんなでいただくおやつ・飲み物に使います。昼食代は含まれません。お支払いは当日、会場でお願いします。</span></dd></div>
       <div class="row"><dt>定員</dt><dd>20名<span class="note">定員になり次第、受付を終了します。</span></dd></div>
       <div class="row"><dt>対象</dt><dd>13歳以上の方なら、どなたでも<span class="note">18歳未満の方は、保護者の同意が必要です。申込フォームで確認します。</span></dd></div>
-      <div class="row"><dt>使うもの</dt><dd>ChatGPT（無料版）またはGemini</dd></div>
+      <div class="row"><dt>使うもの</dt><dd>ChatGPT または Gemini<span class="note">どちらも無料版で大丈夫です。有料版をお持ちの方は、もちろんそのまま使っていただけます。</span></dd></div>
       <div class="row"><dt>主催</dt><dd>あひるのAIカフェ（河嶋のぶえ、コサカジュンキ）</dd></div>
     </dl>
   </div>
@@ -167,7 +167,7 @@
   <ul class="check">
     <li><b>パソコン・タブレット・スマホ</b>のいずれか。PCがなくても参加できます。貸し出しを希望する方は、申込フォームでお知らせください。充電器もあると安心です。</li>
     <li><b>昼食</b>は含まれません。Day1は、会場の飲食店（風土）でお昼を予約することもできます（テイクアウトの鯖棒寿司を購入して、会場で食べることも可能、実費は当日お支払い）。自分で用意する、近くのお店に行く、でもOKです。</li>
-    <li><b>ChatGPT（無料版）またはGemini</b>が使える状態だと、スムーズです。</li>
+    <li><b>ChatGPT または Gemini</b>が使える状態だと、スムーズです。どちらも無料版で大丈夫です（有料版をお持ちの方は、そのままお使いください）。</li>
     <li><b>Googleアカウント</b>にログインできるか、確認しておくと安心です。</li>
     <li>会場にはWi-Fiがあります。ご自身の通信（テザリングなど）も使えると安心です。</li>
   </ul>
@@ -190,6 +190,7 @@
   <h2>よくある質問</h2>
   <details><summary>「ハッカソン」って何ですか？</summary><p>みんなで集まって、その場で形にして試す、ものづくりを楽しむ集まりのことです。「作ってみる」を一緒に楽しむ会です。</p></details>
   <details><summary>パソコンやAIに詳しくなくても参加できますか？</summary><p>はい。ChatGPTやGeminiを触ったことがある方も、これから使ってみたい方も、どなたでも参加できます。</p></details>
+  <details><summary>有料版のAIが必要ですか？</summary><p>いいえ。ChatGPT・Geminiとも、無料版で参加できます。スマホのブラウザで動くくらいのウェブアプリなら、無料版で作れます。有料版をお持ちの方は、もちろんそのまま使っていただいてOKです。</p></details>
   <details><summary>1日だけの参加でもいいですか？</summary><p>はい、どちらか1日だけでも参加できます。是非、この機会にじっくり2日間試して楽しんでください。</p></details>
   <details><summary>パソコンを持っていません。</summary><p>PCがなくても参加できます。貸し出しを希望する方は、申込フォームの「当日持参する機器」でお知らせください。（台数には限りがあります）</p></details>
   <details><summary>お昼ごはんはどうなりますか？</summary><p>昼食代は参加費に含まれません。Day1は、会場の飲食店（風土）でお昼を予約することも可能です（鯖棒寿司など、実費を当日お支払い）。自分で用意するか、近くのお店に行くのもOKです。</p></details>
