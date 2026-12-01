@@ -81,6 +81,9 @@
   summary{font-weight:700;cursor:pointer}
   details p{margin:10px 0 0}
 
+  .organizers{list-style:none;padding:0;margin:4px 0 16px;display:flex;gap:28px;flex-wrap:wrap}
+  .organizers li{text-align:center;font-weight:700}
+  .organizers img{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 0 0 1px var(--line);margin:0 auto 6px}
   footer{background:var(--brown);color:#fff;text-align:center;padding:28px 16px;font-size:.9rem}
 
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:active{transform:none}}
@@ -201,7 +204,11 @@
 <!-- 9. 主催 -->
 <section>
   <h2>主催</h2>
-  <p><b>あひるのAIカフェ</b><br>河嶋のぶえ、コサカジュンキ</p>
+  <p><b>あひるのAIカフェ</b></p>
+  <ul class="organizers">
+    <li><img src="../images/organizers/kawashima.jpg" alt="" width="96" height="96" loading="lazy">河嶋のぶえ</li>
+    <li><img src="../images/organizers/kosaka.jpg" alt="" width="96" height="96" loading="lazy">コサカジュンキ</li>
+  </ul>
   <p>ご不明な点は、あひるのAIカフェまでお気軽にお問い合わせください。</p>
 </section>
 
