@@ -27,13 +27,17 @@
   footer{background:var(--brown);color:#fff;text-align:center;padding:28px 16px;font-size:.9rem}
   footer a{color:#ffb3a7}
   footer a:focus-visible{outline-color:#ffb3a7}
+  .sitebar{border-bottom:1px solid var(--line);font-size:.9rem;line-height:1.4}
+  .sitebar .wrap{padding-top:10px;padding-bottom:10px}
+  .sitebar a{color:var(--brown);font-weight:700;text-decoration:none}
+  .sitebar a:hover{text-decoration:underline}
+  .sitebar a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+  .footnav{margin-top:8px;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 8px}
+  .footnav span[aria-hidden]{opacity:.6}
 </style>
 </head>
 <body>
-
-<header class="wrap">
-  <a href="../">← あひるのAIカフェ トップへ</a>
-</header>
+<div class="sitebar"><div class="wrap"><a href="../">🦆 あひるのAIカフェ</a></div></div>
 
 <main class="wrap">
 <h1>プライバシーポリシー</h1>
@@ -116,7 +120,9 @@
 
 <footer>
   <p><a href="https://www.instagram.com/ahiru_ai_cafe/" target="_blank" rel="noopener">あひるのAIカフェ</a></p>
-  <p><a href="../privacy/">プライバシーポリシー</a></p>
+  <nav class="footnav" aria-label="サイト内のリンク">
+    <a href="../">トップページ</a><span aria-hidden="true">｜</span><span aria-current="page">プライバシーポリシー</span><span aria-hidden="true">｜</span><a href="https://www.instagram.com/ahiru_ai_cafe/" target="_blank" rel="noopener">Instagram</a>
+  </nav>
 </footer>
 
 </body>

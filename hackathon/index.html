@@ -89,9 +89,17 @@
   footer a:focus-visible{outline-color:#ffb3a7}
 
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:active{transform:none}}
+  .sitebar{border-bottom:1px solid var(--line);font-size:.9rem;line-height:1.4}
+  .sitebar .wrap{padding-top:10px;padding-bottom:10px}
+  .sitebar a{color:var(--brown);font-weight:700;text-decoration:none}
+  .sitebar a:hover{text-decoration:underline}
+  .sitebar a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+  .footnav{margin-top:8px;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 8px}
+  .footnav span[aria-hidden]{opacity:.6}
 </style>
 </head>
 <body>
+<div class="sitebar"><div class="wrap"><a href="../">🦆 あひるのAIカフェ</a></div></div>
 
 <!-- 1. 最初の画面 -->
 <header class="hero wrap">
@@ -225,7 +233,9 @@
 
 <footer>
   <p>三島AIハッカソン｜主催：<a href="https://www.instagram.com/ahiru_ai_cafe/" target="_blank" rel="noopener">あひるのAIカフェ</a></p>
-  <p><a href="../privacy/">プライバシーポリシー</a></p>
+  <nav class="footnav" aria-label="サイト内のリンク">
+    <a href="../">トップページ</a><span aria-hidden="true">｜</span><a href="../privacy/">プライバシーポリシー</a><span aria-hidden="true">｜</span><a href="https://www.instagram.com/ahiru_ai_cafe/" target="_blank" rel="noopener">Instagram</a>
+  </nav>
 </footer>
 
 </body>
