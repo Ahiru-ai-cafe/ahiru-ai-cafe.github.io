@@ -47,6 +47,9 @@
   .btn:active{transform:translateY(2px);box-shadow:0 2px 0 #a01729}
   .btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
   .cta-note{font-size:.9rem;color:var(--muted);margin-top:10px}
+  .closed-note{background:var(--card);border:2px solid var(--red);border-radius:14px;padding:12px 16px;margin:0 0 18px;text-align:left}
+  .closed-note p{margin:0 0 .5em}
+  .closed-note p:last-child{margin-bottom:0}
 
   /* 2日間 */
   .days{display:grid;gap:14px}
@@ -107,8 +110,13 @@
   <img src="images/wide02.jpg" alt="三島AIハッカソン　三島で、初めてのAIアプリづくりを楽しむ・深める2日間。Day1：2026年12月26日（土）風土2階。Day2：2026年12月27日（日）CoDoUみしま。高校生からシニアまで、いろんな世代の人が笑顔でパソコンを囲んでいる。">
   <div class="cta-bar">
  <p class="small"><b>ハッカソンとは？</b> みんなで集まって、その場で形にして試す、ものづくりを楽しむ集まりのこと。</p>
-    <a class="btn" href="https://forms.gle/wvCiZxt8FqrBE7cP6" target="_blank" rel="noopener">参加を申し込む</a>
-    <p class="cta-note">Googleフォームが開きます（入力は5分ほど）｜定員20名、定員になり次第終了</p>
+    <div class="closed-note">
+      <p><b>一般の受付を締め切りました</b></p>
+      <p>おかげさまで、たくさんの方から参加のお申し込みをいただきました。会場の都合もあり、受付を締め切りました。ありがとうございました！</p>
+      <p><b>特別枠として、中学生・高校生限定で若干名を募集します。</b>こちらのフォームからお申し込みください。</p>
+    </div>
+    <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfb2bp_yWaPr9v6bZExM_HqbkUeuL1fXUqQW-UoK-P-LOeZhA/viewform" target="_blank" rel="noopener">中・高生特別枠に申し込む</a>
+    <p class="cta-note">Googleフォームが開きます（入力は5分ほど）｜中学生・高校生限定、若干名</p>
   </div>
 </header>
 
@@ -167,7 +175,7 @@
       <div class="row"><dt>日時</dt><dd>Day1：2026年12月26日（土）10:30〜16:30<br>Day2：2026年12月27日（日）10:00〜16:30</dd></div>
       <div class="row"><dt>会場</dt><dd>Day1：四季酒菜 風土 2階（三島市芝本町）<br>Day2：CoDoUみしま（三島市本町）</dd></div>
       <div class="row"><dt>参加費</dt><dd>2,000円<span class="note">主に会場費と、当日みんなでいただくおやつ・飲み物に使います。昼食代は含まれません。お支払いは当日、会場でお願いします。</span></dd></div>
-      <div class="row"><dt>定員</dt><dd>20名<span class="note">定員になり次第、受付を終了します。</span></dd></div>
+      <div class="row"><dt>定員</dt><dd>20名<span class="note">一般の受付は締め切りました。中学生・高校生限定の特別枠（若干名）を受付中です。</span></dd></div>
       <div class="row"><dt>対象</dt><dd>13歳以上の方なら、どなたでも<span class="note">18歳未満の方は、保護者の同意が必要です。申込フォームで確認します。</span></dd></div>
       <div class="row"><dt>使うもの</dt><dd>ChatGPT または Gemini<span class="note">どちらも無料版で大丈夫です。有料版をお持ちの方は、もちろんそのまま使っていただけます。</span></dd></div>
       <div class="row"><dt>主催</dt><dd>あひるのAIカフェ（河嶋のぶえ、コサカジュンキ）<span class="note">あひるのAIカフェは、三島みんなの図書館 <a href="https://mamatone.net/ahiru-library/" target="_blank" rel="noopener">あひる図書館</a>の本棚オーナー企画として始まった、誰でも気軽にAIをテーマにおしゃべりが出来る交流の場です。</span></dd></div>
@@ -226,8 +234,8 @@
 <!-- 10. 最後にもう一度、申込ボタン -->
 <section style="text-align:center">
   <p class="lead">できることが増えると、やりたいことも増えていく。</p>
-  <a class="btn" href="https://forms.gle/wvCiZxt8FqrBE7cP6" target="_blank" rel="noopener">参加を申し込む</a>
-  <p class="cta-note">定員20名、定員になり次第終了</p>
+  <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfb2bp_yWaPr9v6bZExM_HqbkUeuL1fXUqQW-UoK-P-LOeZhA/viewform" target="_blank" rel="noopener">中・高生特別枠に申し込む</a>
+  <p class="cta-note">一般の受付は締め切りました。中学生・高校生限定で若干名を募集しています。</p>
 </section>
 
 </main>
