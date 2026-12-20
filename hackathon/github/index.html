@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GitHubの事前準備｜三島AIハッカソン</title>
+<meta name="description" content="三島AIハッカソンで使うGitHubの、アカウント登録から招待の承認までのご案内です。">
+<link rel="icon" type="image/png" href="/images/cafe-illustration-icon.png">
+<link rel="apple-touch-icon" href="/images/cafe-illustration-icon.png">
+<style>
+  :root{
+    --bg:#fff4e6; --card:#fff; --brown:#6b4a32; --text:#3a2a1e; --muted:#6f5c4c;
+    --blue:#1f4fd8; --red:#d6213a; --yellow:#f5c400; --line:#e7d3bd;
+    --g0:#ebedf0; --g1:#9be9a8; --g2:#40c463; --g3:#30a14e; --g4:#216e39;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;
+    line-height:1.85;font-size:17px;-webkit-text-size-adjust:100%}
+  a{color:var(--blue)}
+  .wrap{max-width:720px;margin:0 auto;padding:0 16px}
+  header{padding:28px 0 8px}
+  .event{display:inline-block;background:var(--brown);color:#fff;font-weight:700;font-size:.85rem;border-radius:4px;padding:2px 12px;letter-spacing:.04em;text-decoration:none}
+  h1{font-size:1.6rem;line-height:1.4;margin:12px 0 10px}
+  h2{font-size:1.35rem;line-height:1.4;margin:0 0 16px;padding-left:12px;border-left:6px solid var(--yellow)}
+  h3{font-size:1.08rem;margin:22px 0 6px}
+  p{margin:0 0 1em}
+  section{padding:30px 0;border-top:2px dotted var(--line)}
+  .small{font-size:.9rem;color:var(--muted)}
+  .lead{font-size:1.1rem;font-weight:700}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:12px 0}
+  .note{background:#fffbe6;border:2px solid var(--yellow);border-radius:14px;padding:12px 16px;margin:14px 0}
+  .safe{background:#eef7ee;border:2px solid var(--g2);border-radius:14px;padding:12px 16px;margin:14px 0}
+  .todo{background:#ffeef0;border:2px dashed var(--red);border-radius:8px;padding:2px 8px;font-weight:700;color:var(--red);white-space:nowrap}
+
+  /* もくじ・やること */
+  ol.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+  ol.steps>li{counter-increment:s;position:relative;padding:12px 14px 12px 56px;background:var(--card);border:2px solid var(--brown);border-radius:14px;margin-bottom:10px}
+  ol.steps>li::before{content:counter(s);position:absolute;left:14px;top:12px;width:30px;height:30px;border-radius:50%;background:var(--brown);color:#fff;font-weight:800;text-align:center;line-height:30px}
+  ol.steps b{display:block}
+  .toc{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0;padding:0;list-style:none}
+  .toc a{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:.9rem;text-decoration:none;color:var(--text)}
+
+  /* 3つの役目 */
+  .three{display:grid;gap:10px;margin:12px 0}
+  @media(min-width:600px){.three{grid-template-columns:repeat(3,1fr)}}
+  .three div{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 14px}
+  .three b{display:block;font-size:1.05rem;color:var(--blue)}
+
+  /* 草 */
+  .grass{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;max-width:420px;margin:10px 0 4px}
+  .grass i{aspect-ratio:1;border-radius:2px;background:var(--g0)}
+  .grass i.a{background:var(--g1)}.grass i.b{background:var(--g2)}.grass i.c{background:var(--g3)}.grass i.d{background:var(--g4)}
+  blockquote.column{margin:0;background:var(--card);border-left:6px solid var(--g2);border-radius:0 14px 14px 0;padding:14px 18px}
+
+  /* 部屋の図 */
+  .room{display:grid;gap:10px;margin:14px 0}
+  .room .ring{border-radius:16px;padding:12px 14px}
+  .room .world{background:#f1f3f7;border:2px solid #b9c2d3}
+  .room .inside{background:#edf2ff;border:3px solid var(--blue);margin-top:8px}
+  .room .label{font-weight:800}
+  .room .lock{font-size:.85rem;color:var(--blue);font-weight:700}
+
+  table{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden;margin:10px 0;font-size:.95rem}
+  th,td{border:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}
+  th{background:#f7ead9;white-space:nowrap}
+
+  ul.promise{padding-left:1.2em;margin:0}
+  ul.promise li{margin-bottom:.7em}
+
+  /* 名前の例 */
+  .names{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+  .names code{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-size:1rem}
+  code{font-family:ui-monospace,Menlo,Consolas,monospace}
+
+  /* タブ */
+  .tabs{display:flex;gap:6px;margin-top:10px}
+  .tabs button{flex:1;font:inherit;font-weight:700;font-size:.95rem;padding:10px 8px;border:2px solid var(--brown);background:var(--card);color:var(--brown);border-radius:12px 12px 0 0;cursor:pointer}
+  .tabs button[aria-selected="true"]{background:var(--brown);color:#fff}
+  .panel{background:var(--card);border:2px solid var(--brown);border-radius:0 0 14px 14px;padding:14px 18px}
+  .panel[hidden]{display:none}
+  .panel ol{padding-left:1.3em;margin:0}
+  .panel li{margin-bottom:.7em}
+  .ui{display:inline-block;border:1px solid #c9ccd1;background:#f6f8fa;border-radius:6px;padding:0 6px;font-size:.9rem;font-weight:700;white-space:nowrap}
+
+  /* ユーザー名コピー */
+  .copybox{display:grid;gap:8px;margin-top:10px}
+  .copybox input{font:inherit;padding:10px 12px;border:2px solid var(--line);border-radius:10px;width:100%}
+  .copybox textarea{font:inherit;font-size:.95rem;padding:10px 12px;border:2px solid var(--line);border-radius:10px;width:100%;min-height:9em;background:#fafafa}
+  .btn{display:inline-block;font:inherit;font-weight:700;background:var(--red);color:#fff;border:0;padding:12px 22px;border-radius:999px;box-shadow:0 4px 0 #a01729;cursor:pointer;text-align:center}
+  .btn:active{transform:translateY(2px);box-shadow:0 2px 0 #a01729}
+  .btn.sub{background:var(--blue);box-shadow:0 4px 0 #163a9e}
+  .copied{font-size:.9rem;color:var(--g4);font-weight:700;min-height:1.4em}
+  button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+
+
+  .divider{margin:10px 0 0;padding:22px 18px;background:var(--brown);color:#fff;border-radius:14px}
+  .divider span{font-weight:800;font-size:1.15rem}
+  .divider p{margin:6px 0 0;font-size:.95rem}
+  .divider+section{border-top:0}
+  /* 開け閉めできる章 */
+  .group{font-weight:800;color:var(--brown);margin:22px 0 8px;font-size:1rem}
+  .group span{font-weight:400;font-size:.85rem;color:var(--muted);margin-left:6px}
+  details.sec{background:var(--card);border:2px solid var(--line);border-radius:14px;margin-bottom:10px;scroll-margin-top:12px}
+  details.sec[open]{border-color:var(--brown)}
+  details.sec>summary{list-style:none;cursor:pointer;padding:12px 44px 12px 16px;position:relative;display:block}
+  details.sec>summary::-webkit-details-marker{display:none}
+  details.sec>summary::after{content:"";position:absolute;right:18px;top:50%;width:10px;height:10px;border-right:3px solid var(--brown);border-bottom:3px solid var(--brown);transform:translateY(-70%) rotate(45deg);transition:transform .15s}
+  details.sec[open]>summary::after{transform:translateY(-30%) rotate(-135deg)}
+  details.sec .t{display:block;font-weight:800;font-size:1.08rem;line-height:1.5}
+  details.sec .s{display:block;font-size:.85rem;color:var(--muted);line-height:1.5}
+  details.sec .body{padding:0 16px 14px;border-top:2px dotted var(--line)}
+  details.sec .body>:first-child{margin-top:12px}
+  a.go{display:block;color:inherit;text-decoration:none}
+  a.go b::after{content:" ›";color:var(--brown)}
+  /* スクリーンショット */
+  figure.shot{margin:10px auto 10px 0;max-width:230px}
+  figure.shot img{width:100%;height:auto;border:1px solid var(--line);border-radius:12px;display:block}
+  figure.shot .ph{border:2px dashed var(--line);border-radius:12px;background:#faf6f0;color:var(--muted);font-size:.85rem;text-align:center;padding:22px 10px}
+  figure.shot figcaption{font-size:.82rem;color:var(--muted);margin-top:4px;line-height:1.5}
+  pre.prompt{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:.92rem;line-height:1.7;margin:8px 0}
+
+  footer{background:var(--brown);color:#fff;text-align:center;padding:24px 16px;font-size:.9rem;margin-top:20px}
+  footer a{color:#ffb3a7}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:active{transform:none}}
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <a class="event" href="https://ahiru-ai-cafe.github.io/hackathon/">三島AIハッカソン 12/26（土）・27（日）</a>
+  <h1>GitHub（ギットハブ）の<br>事前準備のご案内</h1>
+  <p>AIと作ったものを保存したり、みんなで見せ合ったりする場所として、GitHubを使います。見出しを押すと、くわしい説明が開きます。</p>
+  <div class="safe"><b>準備ができなくても、当日は参加できます。</b>不安な方は<a href="#worry">こちら</a>をご覧ください。</div>
+
+  <h3>当日までにお願いしたいこと</h3>
+  <ol class="steps">
+    <li><a class="go" href="#signup"><b>GitHubのアカウントを作る</b><span class="small">5〜10分ほど。スマホでもできます。画面は英語です。</span></a></li>
+    <li><a class="go" href="#reply"><b>ユーザー名を運営に知らせる</b><span class="small"><b>12/24（木）</b>までに、案内メッセージへの返信で。</span></a></li>
+    <li><a class="go" href="#reply"><b>Day1の会場で、届いた招待を「承認」する</b><span class="small">招待は当日、会場で送ります。その場で一緒に押しましょう。</span></a></li>
+  </ol>
+
+
+</header>
+
+<main class="wrap">
+<p class="group">やること</p>
+
+<details class="sec" id="english">
+  <summary><span class="t">画面が英語のときは</span><span class="s">日本語に翻訳する方法・スマホとPCの違い</span></summary>
+  <div class="body">
+  <p>GitHubの画面は英語だけで、日本語に切り替えることはできません。英語が不安な方は、ブラウザの翻訳機能を使うと読みやすくなります。</p>
+  <div class="tabs" role="tablist" aria-label="翻訳のしかた">
+    <button role="tab" id="tab-ios" aria-controls="panel-ios" aria-selected="true">iPhone</button>
+    <button role="tab" id="tab-android" aria-controls="panel-android" aria-selected="false" tabindex="-1">Android</button>
+    <button role="tab" id="tab-pc" aria-controls="panel-pc" aria-selected="false" tabindex="-1">パソコン</button>
+  </div>
+  <div class="panel" role="tabpanel" id="panel-ios" aria-labelledby="tab-ios">
+    <p style="margin:0">Safariでアドレスバーの左にあるボタン（ページのメニュー）を押し、<b>「日本語に翻訳」</b>を選びます。</p>
+  </div>
+  <div class="panel" role="tabpanel" id="panel-android" aria-labelledby="tab-android" hidden>
+    <p style="margin:0">Chromeで右上の <b>︙</b> を押し、<b>「翻訳…」</b>を選びます。</p>
+  </div>
+  <div class="panel" role="tabpanel" id="panel-pc" aria-labelledby="tab-pc" hidden>
+    <p style="margin:0">Chromeなら、画面の何もないところで右クリックし、<b>「日本語に翻訳」</b>を選びます。</p>
+  </div>
+  <div class="note"><b>翻訳したときの注意</b><br>翻訳は、画面の説明を読むときに使ってください。ボタンの名前は、ブラウザや日によって訳し方が変わることがあります。ボタンは、このページに書いた英語の名前（<span class="ui">Create account</span> など）と、色や場所を目印に探してください。見つからないときは、翻訳を戻して見比べてください。<br><span class="small">GitHubの設定には言語を選ぶ項目（<span class="ui">Preferred spoken language</span>）がありますが、ここを変えても画面は日本語になりません。</span></div>
+
+  <h3>スマホとパソコンで、見え方が少し違います</h3>
+  <ul class="promise">
+    <li><b>メニューの場所</b>：画面がせまいスマホでは、メニューが <b>≡</b>（横線3本）のボタンの中にしまわれていることがあります。</li>
+    <li><b>右上の丸いアイコン</b>：自分のアイコンです。設定（<span class="ui">Settings</span>）やユーザー名は、スマホでもパソコンでもここから開きます。</li>
+    <li><b>「アプリで開く」と出たとき</b>：GitHubのアプリを入れなくても大丈夫です。ブラウザのまま進めてください。</li>
+    <li><b>画面が黒っぽいとき</b>：スマホの「ダークモード」に合わせて色が変わっているだけです。中身は同じです。</li>
+  </ul>
+  </div>
+</details>
+
+<details class="sec" id="signup">
+  <summary><span class="t">登録の手順</span><span class="s">5〜10分・スマホでもできます</span></summary>
+  <div class="body">
+  <div class="card">
+    <b>用意するもの</b><br>
+    受信を確認できるメールアドレスと、スマホかパソコン。登録はブラウザ（SafariやChromeなど）で行います。アプリを入れる必要はありません。
+  </div>
+
+  <div class="tabs" role="tablist" aria-label="登録のしかた">
+    <button role="tab" id="tab-mail" aria-controls="panel-mail" aria-selected="true">メールで登録<br><span style="font-weight:400;font-size:.8rem">（おすすめ）</span></button>
+    <button role="tab" id="tab-google" aria-controls="panel-google" aria-selected="false" tabindex="-1">Googleで登録</button>
+  </div>
+
+  <div class="panel" role="tabpanel" id="panel-mail" aria-labelledby="tab-mail">
+    <ol>
+      <li><a href="https://github.com/signup" target="_blank" rel="noopener">github.com/signup</a> を開きます。</li>
+      <li>上の <span class="ui">Continue with Google</span> などのボタンは使わずに、その下の欄に入れていきます。<figure class="shot" data-shot="signup-form"><img src="shots/signup-form.jpg" alt="GitHubの登録画面。上にContinue with GoogleとContinue with Appleのボタン、その下にEmail、Password、Username、Your Country/Regionの欄、Email preferencesのチェック、緑のCreate accountボタンが並んでいる" loading="lazy" width="692" height="1498"><figcaption>スマホで開いた登録画面</figcaption></figure></li>
+      <li><span class="ui">Email</span> にメールアドレスを入れます。</li>
+      <li><span class="ui">Password</span> にパスワードを入れます。<span class="small">15文字以上、または8文字以上で数字と英小文字を両方入れます。</span></li>
+      <li><span class="ui">Username</span> にユーザー名を入れます。<span class="small">（<a href="#name">名前の付け方</a>）</span></li>
+      <li><span class="ui">Your Country/Region</span> は <span class="ui">Japan</span> になっていればそのままで大丈夫です。</li>
+      <li><span class="ui">Email preferences</span> のチェック（お知らせメールの受け取り）は、付けなくて大丈夫です。</li>
+      <li>緑の <span class="ui">Create account</span> を押します。</li>
+      <li>人間かどうかを確かめるパズルが出たら、画面の指示どおりに解きます。</li>
+      <li>メールに届く数字（確認コード）を入れます。<span class="small">届かないときは、迷惑メールのフォルダも見てください。</span></li>
+      <li>プランを聞かれたら、無料の <span class="ui">Free</span> を選びます。</li>
+      <li>GitHubのトップ画面が出たら、登録は完了です。</li>
+    </ol>
+  </div>
+
+  <div class="panel" role="tabpanel" id="panel-google" aria-labelledby="tab-google" hidden>
+    <div class="note" style="margin-top:0">Googleアカウントの名前（本名のことが多いです）や、会社・学校のアカウントで登録されやすいので、ふだんは<b>メールで登録</b>をおすすめしています。<span class="ui">Continue with Apple</span>（Appleで登録）も同じ理由で、メールで登録をおすすめします。個人のGoogleアカウントを使う場合だけ、こちらで進めてください。</div>
+    <ol>
+      <li><a href="https://github.com/signup" target="_blank" rel="noopener">github.com/signup</a> を開きます。</li>
+      <li><span class="ui">Continue with Google</span> を押します。</li>
+      <li>使うGoogleアカウントを選びます。<b>個人のアカウント</b>か、もう一度確かめてください。</li>
+      <li>ユーザー名を決めます。<span class="small">（<a href="#name">名前の付け方</a>）</span></li>
+      <li>プランを聞かれたら、無料の <span class="ui">Free</span> を選びます。</li>
+      <li>GitHubのトップ画面が出たら、登録は完了です。</li>
+    </ol>
+  </div>
+
+  <h3>登録したら、名前の表示を確かめましょう</h3>
+  <p>右上の丸いアイコン → <span class="ui">Settings</span> → <span class="ui">Public profile</span> の <span class="ui">Name</span> 欄を見てください。ここに入れた名前は世界に公開されます。空欄のままでも、ニックネームでも大丈夫です。</p>
+  <p class="small">途中で「2段階認証」の設定を求められたら、画面の案内どおりに進めてください。分からなければ、運営に相談してください。当日もお手伝いします。</p>
+  </div>
+</details>
+
+<details class="sec" id="name">
+  <summary><span class="t">名前の付け方</span><span class="s">世界に公開される名前の決め方</span></summary>
+  <div class="body">
+  <p>ユーザー名は世界に公開される名前です。そのことを踏まえて、ご自身で決めて大丈夫です。本名を使ってもかまいません。迷ったら一緒に考えましょう。</p>
+  <p class="small">ユーザー名のほかに何が公開されて、何が公開されないかは、<a href="#public">読みもの「何が公開される？」</a>にまとめています。</p>
+  <div class="card">
+    <b>決めるときの目安</b>
+    <ul class="promise" style="margin-top:6px">
+      <li>知らない人に見られても平気な名前か</li>
+      <li>何年も使い続けられる名前か</li>
+      <li>生年月日や住所が分かる情報が入っていないか</li>
+    </ul>
+  </div>
+  <p style="margin-bottom:4px"><b>たとえば</b></p>
+  <div class="names"><code>ahiru-coffee</code><code>taro-makes</code><code>hana2026</code></div>
+  <p class="small">使えるのは半角の英数字とハイフン（-）です。ほかの人が使っている名前は使えません。あとから変えることもできますが、変えるとリンクが変わることがあります。</p>
+  </div>
+</details>
+
+<details class="sec" id="reply">
+  <summary><span class="t">ユーザー名を知らせる</span><span class="s">返信文のコピーと、招待の承認</span></summary>
+  <div class="body">
+  <h3>ユーザー名を知らせる</h3>
+  <p>ユーザー名は、右上の丸いアイコンを押すと出る英数字の名前です。<code>github.com/〇〇〇</code> の「〇〇〇」の部分です。</p>
+  <p>下の欄にユーザー名を入れると、返信用の文ができます。コピーして、案内メッセージへの返信に貼ってください。締切は <b>12/24（木）</b>です。</p>
+  <div class="copybox">
+    <label for="uname"><b>GitHubのユーザー名</b></label>
+    <input id="uname" type="text" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="例：ahiru-coffee">
+    <label for="replyText" class="small">返信に貼る文</label>
+    <textarea id="replyText" readonly></textarea>
+    <button class="btn" id="copyReply" type="button">返信の文をコピーする</button>
+    <div class="copied" id="copyReplyMsg" aria-live="polite"></div>
+  </div>
+
+  <h3>招待を承認する</h3>
+  <p>招待は <b>Day1（12/26）の会場で</b>送ります。運営がみなさんのGitHubの画面でユーザー名を確かめてから、招待を送ります。</p>
+  <p>招待が届いたら、GitHubからのメールの <span class="ui">View invitation</span> を押し、開いた画面で <span class="ui">Accept invitation</span> を押してください。これで部屋に入れます。メールが見つからないときは、GitHubの画面のお知らせからも開けます。</p>
+  <p class="small">その場で運営と一緒に確かめるので、事前に何かしておく必要はありません。当日は、GitHubにログインできて、登録したメールアドレスのメールを見られるスマホかパソコンを持ってきてください。</p>
+
+  </div>
+</details>
+
+<details class="sec" id="help">
+  <summary><span class="t">困ったら：AIに聞いてみる</span><span class="s">AIに貼る文をコピーできます</span></summary>
+  <div class="body">
+  <p>途中で分からなくなったら、ChatGPTやGeminiなど、ふだん使っているAIに聞いてみるのもおすすめです。どのAIでも同じ文で使えます。下の文をコピーして、<b>いまの画面のスクリーンショットと一緒に</b>貼ってください。AIのほうから、状況を順番に聞いてくれます。</p>
+  <pre class="prompt" id="helpPrompt">GitHub（ギットハブ）のアカウントを作っている途中で、困っています。わたしはGitHubを使うのが初めてで、専門用語はよく分かりません。
+
+いまの画面のスクリーンショットを貼ります。次のことを手伝ってください。
+・まず、画面のどこまで進んでいるかを、やさしい言葉で教えてください。
+・次に押すボタンや入れる内容を、1つずつ教えてください。一度にたくさん言わないでください。
+・わたしの状況が分からないときは、先に質問してください（スマホかパソコンか、どの画面で止まっているか、など）。
+・パスワードや確認コードそのものは、わたしに聞かないでください。
+
+やりたいこと：GitHubのアカウントを作って、ユーザー名を確かめ、招待メールで「Accept invitation」を押すところまで進めたいです。</pre>
+  <button class="btn sub" id="copyPrompt" type="button">この文をコピーする</button>
+  <div class="copied" id="copyPromptMsg" aria-live="polite"></div>
+  <p class="small">パスワードや、メールに届く確認コードは、AIにも人にも送らないでください。AIでも解決しないときは、運営に気軽に聞いてください。</p>
+  </div>
+</details>
+
+<details class="sec" id="worry">
+  <summary><span class="t">不安な方へ</span><span class="s">準備なしでもOK・相談先</span></summary>
+  <div class="body">
+  <p>準備がなくても当日は参加できます。隣の人と一緒に作ったり、運営の画面を見ながら進めたりできます。やってみたくなったら、その場でアカウントを作ることもできます。</p>
+  <p>一人で準備するのが不安な方は、運営に相談してください。オンラインで一緒に準備する時間（セットアップ会）を設ける場合は、案内メッセージでお知らせします。</p>
+  </div>
+</details>
+
+<p class="group" id="read">読みもの <span>時間のあるときにどうぞ</span></p>
+
+<details class="sec" id="why">
+  <summary><span class="t">なぜGitHubを使うの？</span><span class="s">セーブポイント・共有・保管</span></summary>
+  <div class="body">
+  <p>AIと一緒に作ったものは、スマホやパソコンの中に置いておくだけだと、うっかり消えたり、ほかの人に見せにくかったりします。GitHubは、作ったものを預けておける、インターネット上の「保管庫」と「共有スペース」です。役目は3つあります。</p>
+  <div class="three">
+    <div><b>セーブポイント</b>ゲームのセーブのように、保存したところまでいつでも戻れます。AIが作り直して壊れてしまっても安心です。</div>
+    <div><b>共有</b>ほかの人に見てもらったり、触ってもらったりできます。運営からアドバイスもしやすくなります。</div>
+    <div><b>保管</b>スマホやパソコンを買い替えても、作ったものはGitHubに残ります。</div>
+  </div>
+  </div>
+</details>
+
+
+<details class="sec" id="public">
+  <summary><span class="t">何が公開される？</span><span class="s">招待制の部屋と、みんなのお約束</span></summary>
+  <div class="body">
+  <p>今回は<b>「招待制の部屋」</b>で作ります。あひるのAIカフェが非公開（プライベート）のリポジトリをひとつ用意し、そこにみなさんのアカウントをひとりずつ招待します。</p>
+  <p>リポジトリは「みんなで使う共有の棚」のようなものです。今回の棚は鍵つきの部屋の中にあって、招待された人しか入れません。</p>
+
+  <div class="room" aria-label="見える範囲の図">
+    <div class="ring world">
+      <span class="label">世界中の誰でも見えるもの</span><br>
+      ユーザー名と、プロフィールに入れた情報（名前・アイコン・自己紹介など。入れた場合だけ）
+      <div class="ring inside">
+        <span class="lock">🔒 鍵つきの部屋（今回の参加者と運営だけ）</span><br>
+        部屋の中で作ったもの、書き込んだ内容、誰がいつ保存したか
+      </div>
+      <div class="small" style="margin-top:8px">部屋の外の人には、部屋の中身は一切見えません。部屋があることも分かりません。</div>
+    </div>
+  </div>
+
+
+  <p>つまり、世界に向けて公開されるのは<b>「ユーザー名」と「プロフィール」だけ</b>です。<a href="#name">名前の付け方</a>で、公開される名前だとお伝えしたのは、そのためです。</p>
+  <div class="card">
+    <b>見本の部屋をのぞいてみる</b><br>
+    部屋がどんなふうに見えるかの見本を用意しました。GitHubのアカウントがなくても見られます。<br>
+    <a href="https://github.com/Ahiru-ai-cafe/hackathon-2026-12-sample" target="_blank" rel="noopener">見本の部屋を開く</a>
+    <p class="small" style="margin:6px 0 0">見本は誰でも見られるように公開しています。本番の部屋は鍵つきで、招待された人だけが入れます。</p>
+  </div>
+  <p class="small">GitHubのプロフィールに出る活動の記録（<a href="#grass">コラム「草を生やす」</a>）は、部屋の中での活動について「件数だけ表示する（中身は見えない）」か「表示しない」かを設定で選べます。非公開のリポジトリは無料で自分専用に作ることもできるので、イベントのあと、自分だけで作品を育てていきたい方はそちらも使ってみてください。</p>
+
+  <h3>この部屋でのみんなのお約束</h3>
+  <p>この部屋は、参加者どうしがお互いの作品を見られる場所です。見せ合えるからこそ、お互いに学び合えます。気持ちよく使えるように、次のことを約束にしましょう。</p>
+  <ul class="promise">
+    <li><b>ほかの人の作品は「見て学ぶ」まで。</b>参考にするのは大歓迎です。ただし、勝手に書き換えたり、部屋の外に持ち出したり、SNSに載せたりはしないでください。使わせてほしいときは、本人にひと声かけましょう。</li>
+    <li><b>部屋の中で見たものは、部屋の中だけの話に。</b>ほかの人の作品に写っている写真や書かれている内容は、外で話題にしないでください。</li>
+    <li><b>作りたいものは、遠慮なく作ってください。</b>家族のためのアプリでも、思い出の写真を使った作品でも大丈夫です。このお約束は、そういう作品を安心して作れるようにするためのものです。写真にご家族やご友人など、ほかの人が写っている場合は、その人に「使っていい？」と聞いておくと安心です。</li>
+    <li><b>迷ったら、気軽に相談してください。</b>「これは入れて大丈夫かな？」と思ったら、運営に声をかけてください。一緒に考えます。</li>
+  </ul>
+  <div class="note"><b>知っておくと安心なこと</b><br>GitHubは「セーブポイント」をすべて残しておく仕組みです。そのため、一度保存したファイルをあとから消しても、過去のセーブポイントには残っています。完全に消したいものがある場合は、運営にご相談ください。対応のお手伝いをします。</div>
+
+  <h3>イベントが終わったら</h3>
+  <p>この部屋は、イベント後も基本的に削除しません。作ったものはそのまま残るので、あとから見返したり、続きを作ったりできます。自分だけの部屋にお引っ越ししたい方には、その手順をご案内します。イベントの最後か、ご連絡をいただいたときにお伝えします。</p>
+  </div>
+</details>
+
+<details class="sec" id="grass" open>
+  <summary><span class="t">コラム：「草を生やす」</span><span class="s">GitHubの緑のマス目の話</span></summary>
+  <div class="body">
+  <blockquote class="column">
+    <p>GitHubのプロフィール画面には、カレンダーのような小さなマス目が並んでいます。何かを作ったり保存したりした日のマスは緑色に塗られ、たくさん作業した日ほど濃い緑になります。</p>
+    <div class="grass" id="grassDemo" role="img" aria-label="緑の濃さが日によって違うマス目のイメージ"></div>
+    <p class="small">（イメージ図です）</p>
+    <p>日本のエンジニアは、このマスが緑で埋まっていく様子を「草を生やす」と呼んでいます。ネットでは笑いを「www」と書きますよね。これが草が生えているように見えることから、「笑える」を「草」と言うようになりました。GitHubの緑のマス目も芝生のように見えるので、同じ言葉で呼ばれるようになったんです。</p>
+    <p>一面が緑のプロフィールを見ると、「この人は毎日少しずつ何かを作っているんだな」と伝わってきます。ものづくりの日記のような役割を果たしているんですね。</p>
+    <p>もちろん、毎日草を生やす必要はまったくありません。今回のイベントで作ったものを保存すれば、あなたのカレンダーにも最初の1マスが生えます。まずはその1マスを、楽しみにしてみてください。</p>
+  </blockquote>
+  </div>
+</details>
+
+</main>
+
+<footer>
+  主催：あひるのAIカフェ ｜ <a href="https://ahiru-ai-cafe.github.io/hackathon/">三島AIハッカソンのページへ</a>
+</footer>
+
+<script>
+  // リンク先の章を開く
+  (function(){
+    function openTo(id,scroll){var el=document.getElementById(id);if(!el)return;
+      var d=el.tagName==='DETAILS'?el:el.closest('details');if(d)d.open=true;
+      if(scroll)setTimeout(function(){el.scrollIntoView({behavior:'smooth',block:'start'});},10);}
+    document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(!a)return;
+      var id=a.getAttribute('href').slice(1);if(!document.getElementById(id))return;
+      e.preventDefault();history.replaceState(null,'','#'+id);openTo(id,true);});
+    if(location.hash)openTo(location.hash.slice(1),true);
+  })();
+
+  // 草のイメージ図
+  (function(){
+    var g=document.getElementById('grassDemo'),lv=['','a','b','c','d'],seed=7;
+    function rnd(){seed=(seed*9301+49297)%233280;return seed/233280;}
+    for(var i=0;i<140;i++){var r=rnd(),c=r<.42?0:r<.66?1:r<.84?2:r<.95?3:4;var el=document.createElement('i');if(lv[c])el.className=lv[c];g.appendChild(el);}
+  })();
+
+  // タブ（グループごとに切り替える）
+  [].forEach.call(document.querySelectorAll('[role=tablist]'),function(list){
+    var tabs=[].slice.call(list.querySelectorAll('[role=tab]'));
+    function select(t){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});}
+    tabs.forEach(function(t,i){
+      t.addEventListener('click',function(){select(t);});
+      t.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){var n=tabs[(i+d+tabs.length)%tabs.length];select(n);n.focus();}});
+    });
+  });
+
+  // コピー
+  function copyText(text,msgEl){
+    function ok(){msgEl.textContent='コピーしました。返信や AI の入力欄に貼り付けてください。';}
+    function ng(){msgEl.textContent='コピーできませんでした。文を長押しして選び、コピーしてください。';}
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(ok,ng);}
+    else{var t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();try{document.execCommand('copy')?ok():ng();}catch(e){ng();}t.remove();}
+  }
+  (function(){
+    var u=document.getElementById('uname'),r=document.getElementById('replyText');
+    function build(){var v=u.value.trim().replace(/^@/,'').replace(/^https?:\/\/github\.com\//,'').replace(/\/.*$/,'');
+      r.value='三島AIハッカソンのGitHub準備について、ユーザー名をお知らせします。\nGitHubのユーザー名：'+(v||'（ここにユーザー名）')+'\nhttps://github.com/'+(v||'');}
+    u.addEventListener('input',build);build();
+    document.getElementById('copyReply').addEventListener('click',function(){
+      var m=document.getElementById('copyReplyMsg');
+      if(!u.value.trim()){m.textContent='先にユーザー名を入れてください。';u.focus();return;}
+      copyText(r.value,m);});
+    document.getElementById('copyPrompt').addEventListener('click',function(){
+      copyText(document.getElementById('helpPrompt').textContent,document.getElementById('copyPromptMsg'));});
+  })();
+
+</script>
+</body>
+</html>
