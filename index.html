@@ -9,8 +9,8 @@
 <meta name="description" content="三島のあひる図書館で開いている、AIトークカフェ。いろんな生成AIについて、使い方やアイデア、疑問を好きなように話しあう集まりです。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="あひるのAIカフェ">
-<meta property="og:description" content="三島のあひる図書館で開いている、AIトークカフェ。三島AIハッカソン（12/26・27）の参加者も募集中です。">
-<meta property="og:image" content="https://ahiru-ai-cafe.github.io/hackathon/images/ogp.jpg">
+<meta property="og:description" content="三島のあひる図書館で開いている、AIトークカフェ。いろんな生成AIについて、使い方やアイデア、疑問を好きなように話しあう集まりです。">
+<meta property="og:image" content="https://ahiru-ai-cafe.github.io/images/hero-people.jpg">
 <meta property="og:url" content="https://ahiru-ai-cafe.github.io/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&amp;display=swap">
@@ -71,11 +71,15 @@
   .events{display:grid;gap:16px}
   @media(min-width:640px){.events{grid-template-columns:1fr 1fr}}
   .event{background:var(--card);border:3px solid var(--blue);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
-  .event.hack{border-color:var(--red)}
   .event img{width:100%;aspect-ratio:1/1;object-fit:cover}
   .event .body{padding:12px 16px 16px;flex:1}
+  /* 予定が1件だけのときは、横長の1枚にする */
+  @media(min-width:640px){
+    .event:only-child{grid-column:1/-1;flex-direction:row;align-items:center}
+    .event:only-child img{width:46%}
+    .event:only-child .body{padding:16px 24px}
+  }
   .tag{display:inline-block;color:#fff;background:var(--blue);font-weight:700;font-size:.85rem;border-radius:4px;padding:2px 10px;letter-spacing:.06em}
-  .hack .tag{background:var(--red)}
   .event .name{font-size:1.15rem;font-weight:800;margin:6px 0 2px}
   .event .date{font-weight:700;margin:0}
   .event .place{margin:0;font-size:.9rem;color:var(--muted)}
@@ -159,18 +163,8 @@
     <p>大げさな目標はありません。<br>コーヒーを片手に、砂場で夢中になっていたころの気持ちで、<br>作っては崩して、また作ってみる。<br>どろんこになっても大丈夫。その小さな「ぱたぱた」を、いっしょに楽しめる場所です。ふらっと、どうぞ。</p>
   </section>
 
-  <h2>これからの予定</h2>
+  <h2 id="upcoming">これからの予定</h2>
   <div class="events">
-    <article class="event hack">
-      <img src="images/hackathon.jpg" alt="三島AIハッカソンの案内画像。カフェのテーブルで、いろんな世代の人が笑顔でパソコンを囲んでいる。">
-      <div class="body">
-        <span class="tag">中・高生特別枠 募集中</span>
-        <p class="name">三島AIハッカソン</p>
-        <p class="date">2026年12月26日（土）・27日（日）</p>
-        <p class="place">三島で、初めてのAIアプリづくりを楽しむ・深める2日間</p>
-        <a class="btn" href="hackathon/">詳細・申込はこちら</a>
-      </div>
-    </article>
     <article class="event">
       <img src="images/vol08.png" alt="あひるのAIカフェ vol.08 のチラシ。本棚に囲まれたテーブルで、パソコンを開いて話す人たちと、スクリーンの前で説明する人。">
       <div class="body">
@@ -197,6 +191,10 @@
     <figure>
       <a href="https://www.instagram.com/p/Dg_SZqekxas/" target="_blank" rel="noopener"><img src="images/vol07.jpg" alt="あひるのAIカフェ vol.07 のチラシ。本棚に囲まれたテーブルで、料理を囲んで話す大人たち。" loading="lazy"></a>
       <figcaption><a href="https://www.instagram.com/p/Dg_SZqekxas/" target="_blank" rel="noopener">vol.07 忘年会　2026年12月15日（火）</a></figcaption>
+    </figure>
+    <figure>
+      <a href="hackathon/"><img src="images/hackathon.jpg" alt="三島AIハッカソンの案内画像。カフェのテーブルで、いろんな世代の人が笑顔でパソコンを囲んでいる。" loading="lazy"></a>
+      <figcaption><a href="hackathon/">三島AIハッカソン　2026年12月26日（土）・27日（日）</a></figcaption>
     </figure>
   </div>
   <p class="small">それ以前の開催報告：<a href="https://www.instagram.com/p/DWwVlWRkr_o/" target="_blank" rel="noopener">vol.01</a>　<a href="https://www.instagram.com/p/DgZ76AAjpJb/" target="_blank" rel="noopener">vol.02</a>　<a href="https://www.instagram.com/p/DgZ79S9DlT0/" target="_blank" rel="noopener">vol.03</a>　<a href="https://www.instagram.com/p/DgZ_TFtDtx5/" target="_blank" rel="noopener">vol.04</a></p>
